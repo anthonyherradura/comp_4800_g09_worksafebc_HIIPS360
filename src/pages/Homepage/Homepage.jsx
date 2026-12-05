@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../auth/useAuth";
 import { useHazards } from "../../context/HazardContext";
 import ReadOnlyBanner from "../../components/ReadOnlyBanner";
+import { useNotPublicDialog } from "../../components/NotPublicDialog";
 import { useJobs } from "../../context/JobContext";
 import { SHEET_CATALOG, getJobChecklist } from "../../data/sheets";
 import { matchesWords } from "../../data/sheets/catalog";
@@ -89,6 +90,7 @@ export default function HomePage() {
     // Sheet ids, most recently viewed first. Saved on the officer's account.
     const { user } = useAuth();
     const requestId = useRef(0);
+    const notPublic = useNotPublicDialog();
 
     const email = user?.email?.trim().toLowerCase();
     const [recentIds, remember, recentLoaded] = useRecentSheets(email, MAX_RECENT);
@@ -204,15 +206,14 @@ export default function HomePage() {
                                 <span className="home-selected-name">
                                     {s.name} <span className="home-selected-cu">{s.cu}</span>
                                 </span>
-                                <a
+                                <button
+                                    type="button"
                                     className="home-selected-pdf"
-                                    href={`/sheets-pdf/${s.sheetId}.pdf`}
-                                    target="_blank"
-                                    rel="noreferrer"
                                     aria-label={`Open the ${s.name} sheet (PDF)`}
+                                    onClick={notPublic.open}
                                 >
                                     <DocumentIcon />
-                                </a>
+                                </button>
                                 {!isFinished && (
                                     <button
                                         type="button"
@@ -374,6 +375,7 @@ export default function HomePage() {
                     <span className="home-arrow" aria-hidden="true" />
                 </Link>
             </div>
+            {notPublic.dialog}
         </div>
     );
 }

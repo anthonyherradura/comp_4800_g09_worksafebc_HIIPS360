@@ -31,10 +31,10 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // The app shell only. The sheet PDFs (public/sheets-pdf) are opened online, not stored on install.
+        // The app shell only.
         globPatterns: ['**/*.{js,css,html}'],
         navigateFallback: '/index.html',
-        // Never answer API calls or PDF links with the app shell
+        // Never answer API calls, or old links to the sheet PDFs (no longer published), with the app shell
         navigateFallbackDenylist: [/^\/api\//, /^\/sheets-pdf\//],
       },
     }),

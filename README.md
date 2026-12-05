@@ -135,7 +135,7 @@ The prototype covers the whole MVP flow, from picking a job site to a findings P
 | Finish inspection (on Hazards) | A review of the inspection, then a last check, then it is finished for good. It can be finished once no hazard is Unaddressed and no checklist item is To review (visit notes are optional). A finished inspection is read-only on every page and on the server; it can still be opened and its PDF downloaded, but not changed or deleted. |
 | Hazard detail (`/hazard/:id`) | The sheet's guidance for that hazard (stage, controls, legislation), a comment, photos, and Not applicable. |
 | Log hazard (`/hazard/new`) | Add a hazard the sheet doesn't list: a photo and/or description, a Gemini suggestion for its name that the officer edits, and a check for a similar hazard already on the job. |
-| Sheet PDFs (`/pdfs`) | The original HIIPS PDFs. |
+| Sheet PDFs (`/pdfs`) | Lists the original HIIPS PDFs, which are WorkSafeBC's and not published with the prototype: opening one says "Not available to public". |
 | Install | Installable PWA. The last signed-in officer stays signed in with no signal; saving needs a connection. |
 
 **Not built, or deferred**
@@ -465,7 +465,7 @@ The client's concern is bots creating accounts and spending the Gemini quota. Of
 - **Shared files.** `src/auth/validation.js`, `src/data/sheets/catalog.js`, `src/data/sheets/sheetContent.js` and `src/data/syncSheetHazards.js` are also imported by the server and the tests, so keep them plain JavaScript with no browser or Vite features.
 - **Match filename casing in imports.** Windows ignores case but Linux doesn't, so `./HomePage.css` breaks the Linux build (and CI) if the file is `Homepage.css`.
 - **Check `package.json` before assuming a dependency exists.** `wsbc.css` comes from WorkSafeBC's CDN in `index.html`; Bootstrap and Dexie aren't installed.
-- **Adding a protocol sheet.** Run `python scripts/extract_sheets.py sheets-pdf src/data/sheets` (needs `pdfplumber`; it copies the PDF's text word for word) and put the PDF in `public/sheets-pdf/<sheetId>.pdf`. Every JSON file in `src/data/sheets/` is loaded automatically, by the app, the Gemini sheet matching and the tests. Check its hazards and checklist on Home, Planning and Hazards: `sheetContent.js` reads the two sheet layouts we have, and a new layout may need a change there.
+- **Adding a protocol sheet.** Run `python scripts/extract_sheets.py sheets-pdf src/data/sheets` (needs `pdfplumber`; it copies the PDF's text word for word) and keep the PDF in `sheets-pdf/` at the repository root, which git ignores: the PDFs are WorkSafeBC's and are not published, so ask the team or WorkSafeBC for copies. Every JSON file in `src/data/sheets/` is loaded automatically, by the app, the Gemini sheet matching and the tests. Check its hazards and checklist on Home, Planning and Hazards: `sheetContent.js` reads the two sheet layouts we have, and a new layout may need a change there.
 - **Keep the product rules in the code.** Anything the tool proposes must be editable or dismissible, sheets must be reachable without a photo, and the UI should say it is a prototype. The Hazards page records findings only and never says whether a site complies.
 
 ## Content and ownership

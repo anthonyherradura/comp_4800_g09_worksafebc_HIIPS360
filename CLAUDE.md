@@ -51,8 +51,8 @@ Hazard and sheet suggestions need `GEMINI_API_KEY` (each developer uses their ow
 ### Sheet data pipeline (rarely needed)
 
 The sheet JSON is already committed. Re-run this only when adding a sheet PDF:
-1. `python scripts/extract_sheets.py sheets-pdf src/data/sheets` (needs `pdfplumber`). It copies text word for word into chunks.
-2. Put the PDF in `public/sheets-pdf/<sheetId>.pdf` (linked from Home and `/pdfs`).
+1. Keep the PDF in `sheets-pdf/<sheetId>.pdf` at the repository root. Git ignores that folder: the PDFs are WorkSafeBC's and are not published (removed from `public/` in Dec 2026). Home's sheet icon and `/pdfs` open a "Not available to public" dialog (`src/components/NotPublicDialog.jsx`) instead.
+2. `python scripts/extract_sheets.py sheets-pdf src/data/sheets` (needs `pdfplumber`). It copies text word for word into chunks.
 
 The offline sheet search (`/sheets`, MiniSearch + MiniLM embeddings, `public/models`, `public/ort`) was removed in Nov 2026: Home replaced it on Nov 2 (edf1deb) and nothing linked to it. It is in git history if it's ever wanted again.
 
