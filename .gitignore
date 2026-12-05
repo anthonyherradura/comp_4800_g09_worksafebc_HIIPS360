@@ -27,3 +27,7 @@ node_modules
 .env
 .env.*
 !.env.example
+
+# WorkSafeBC's protocol sheet PDFs are not public. Keep your copies here (extract_sheets.py reads this folder).
+sheets-pdf/
+public/sheets-pdf/
